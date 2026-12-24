@@ -8,7 +8,7 @@ abgas:['zerlegt',1300,1092,1300],tank:['zerlegt',1510,1035,1000],wellen:['zerleg
 lenkung:['zerlegt',1030,1110,1000],achsev:['zerlegt',1150,1060,1000],achseh:['zerlegt',1800,1070,1000],rohbau:['zerlegt',1560,730,1700]};
 const V=[['Vorne','ganz'],['Heck','heck'],['Motorraum','motor'],['Cockpit','cockpit'],['Geöffnet','offen'],['Zerlegt','zerlegt'],['Sitze','zerlegt',1580,420,900],['Fahrwerk','zerlegt',1400,1090,1500]];
 const ORD=TEILE.map(t=>t.id),pic=$('pic'),dots=$('dots'),stage=$('stage');
-const HD=['ganz','heck','motor','cockpit'],hd=$('hd');let hdT=0;
+const HD=['ganz','heck','motor','cockpit','offen','zerlegt'],hd=$('hd');let hdT=0;
 let cur='haube',img='ganz',vw=0,view={x:W/2,y:H/2,w:W};
 const G={body:'Karosserie',innen:'Innenraum',motor:'Motor und Antrieb',fahrwerk:'Fahrwerk und Unterboden'};
 let mk=[];try{mk=JSON.parse(localStorage.getItem('touran-merk')||'[]').filter(i=>T[i])}catch(_){}
