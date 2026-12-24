@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein Touran</title>
+<meta name="description" content="Fotoechte Bilder eines dunkelgrauen VW Touran R-Line 2.0 TDI im hellen Studio: ganz, geöffnet und komplett zerlegt. 39 Bauteile zum Antippen, auf Deutsch erklärt, dazu Fehlersuche und Merkliste. Auch: Explosionszeichnung Auto, Explosionsansicht, Autotechnik erklärt.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚙</text></svg>">
+<style>
+:root{color-scheme:light dark;--stage:light-dark(#d6d6d5,#26282b);--stage2:light-dark(#c9cacb,#303338);--bg:light-dark(#fff,#17181a);--ink:light-dark(#17191c,#f1f2f3);--mut:light-dark(#575c63,#adb2b9);--line:light-dark(#dcdee1,#383b40);--soft:light-dark(#f1f2f4,#1f2124);--blue:light-dark(#1240c4,#9dbbff);--onblue:light-dark(#fff,#0a1a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}p{margin:0}
+button{font:600 16px/1.2 "Albert Sans",system-ui,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true],.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:max(680px,100svh)}
+.left{background:var(--stage);display:flex;flex-direction:column;height:100%;overflow:hidden}
+header{padding:20px 24px 0}h1{font-size:clamp(32px,4vw,46px)}header p{font-weight:500}
+.mid{flex:1;min-height:0;display:grid;align-items:center;container-type:size;padding:12px 0}
+#stage{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;margin:auto;overflow:hidden;background:#d9d9d9;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage.z{cursor:grab;touch-action:none}#stage.z:active{cursor:grabbing}
+#pic{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}#pic.d{transition:none}
+#pic img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:opacity;transition:opacity .6s;pointer-events:none}#pic img.on{opacity:1}@media(prefers-reduced-motion:reduce){#pic,#pic img,#dots button{transition:none!important}}
+#dots button{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px;min-height:0;padding:0;border:0;display:grid;place-items:center;transition:transform .7s cubic-bezier(.3,.7,.2,1)}#dots.d button{transition:none}
+#dots button::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #17191c}
+#dots button.on{z-index:2}#dots button.on::before{width:18px;height:18px;background:#1240c4;border-color:#fff}
+#dots span{position:absolute;bottom:30px;left:50%;translate:-50% 0;white-space:nowrap;font-size:14px;padding:4px 8px;border-radius:5px;background:#17191c;color:#fff;display:none;pointer-events:none}
+#dots .on span{background:#1240c4;display:block}#dots button:hover{z-index:3}#dots button:hover span,#dots button:focus-visible span{display:block}
+#dots .r span{left:auto;right:0;translate:none}#dots .l span{left:0;translate:none}#dots .u span{bottom:auto;top:30px}
+.zoom{display:flex;gap:8px;margin-left:auto}.zoom button{width:44px;padding:0;font-size:22px}
+.ctl{padding:4px 24px 20px;display:grid;gap:10px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.side{display:flex;flex-direction:column;height:100%;overflow:hidden}
+#det{padding:22px 24px 18px;border-bottom:1px solid var(--line);flex:none;min-height:430px}#det h2{font-size:30px;margin-top:2px}#det .spec{font-weight:600;color:var(--blue);margin:4px 0 10px}#det h3{font-size:17px;margin:12px 0 2px}.mut{color:var(--mut);font-size:14px}
+.lh{display:flex;justify-content:space-between;padding:10px 16px 0 24px;font-size:14px;color:var(--mut)}
+#list{list-style:none;margin:0;padding:4px 0;overflow:auto;flex:1}#list .g{padding:14px 24px 4px;font-weight:800}
+#list .t{display:grid;grid-template-columns:1fr 60px;align-items:center}#list button{border:0;border-radius:0;text-align:left;font-weight:500;padding:8px 8px 8px 24px}
+#list .on{background:var(--soft)}#list .on button{font-weight:600;color:var(--blue)}#list label{display:grid;place-items:center;height:44px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.facts{background:var(--stage2);padding:36px 24px}.facts dl{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.facts dt{font-size:15px;font-weight:500}.facts dd{margin:0;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.1}
+.low{background:var(--soft);padding:44px 24px 52px}.in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px}.low h2{font-size:32px;margin-bottom:14px}
+#sym{border-top:1.5px solid var(--ink)}#sym button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;text-align:left;padding:13px 8px}#sym span{font-weight:400}#sym button[aria-pressed=true]{background:var(--blue);color:var(--onblue)}
+#buy{margin:0 0 16px;padding-left:20px}#buyw{margin-bottom:14px}#note{max-width:1240px;margin:36px auto 0;color:var(--mut);font-size:14px}
+@media(max-width:899px){.app{display:block;height:auto}.left{height:auto}.mid{container-type:inline-size;padding:12px 0}#stage{width:100%}header{padding:16px 16px 0}.ctl{padding:4px 16px 18px}.side{height:auto;overflow:visible}#det{padding:20px 16px;min-height:0}#list{overflow:visible}#list button,#list .g{padding-left:16px}.lh{padding:12px 8px 0 16px}.zoom{right:12px}.facts{padding:28px 16px}.facts dl{grid-template-columns:repeat(3,minmax(0,1fr))}.low{padding:36px 16px}.in{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:480px){.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl .row button{flex:1 1 auto;padding:8px 10px}#sym button{grid-template-columns:minmax(0,1fr);gap:3px}}
+@media(orientation:landscape) and (max-height:520px){header p,header h1+*{display:none}header{padding-top:6px!important;padding-bottom:6px!important}header h1{font-size:18px!important;line-height:1.2}#stage{width:min(100%,calc((100vh - 52px)*16/9))!important;margin-left:auto!important;margin-right:auto!important}}
+</style></head><body>
+<main class="app">
+<section class="left" aria-label="Bilder">
+<header><h1>Mein Touran</h1><p>R-Line, 2.0 TDI mit 190 PS, DSG, 7 Sitze, Baujahr 2019</p></header>
+<div class="mid"><div id="stage"><div id="pic"><img id="i-ganz" class="on" src="ganz.jpg" alt="Dunkelgrauer VW Touran R-Line, geschlossen, von schräg vorn"><img id="i-heck" src="heck.jpg" alt=""><img id="i-motor" src="motor.jpg" alt=""><img id="i-cockpit" src="cockpit.jpg" alt=""><img id="i-offen" src="offen.jpg" alt=""><img id="i-zerlegt" src="zerlegt.jpg" alt=""></div><div id="dots"></div></div></div>
+<div class="ctl"><div class="row" id="views"></div>
+<div class="nav"><button id="prev">Zurück</button><button id="next">Nächster Schritt</button></div>
+<div class="row"><div class="zoom"><button id="zin" aria-label="Vergrößern">+</button><button id="zout" aria-label="Verkleinern">−</button></div></div></div>
+</section>
+<aside class="side" aria-label="Bauteile"><div id="det" aria-live="polite"></div><div class="lh"><span>Alle Bauteile</span><span>Merken</span></div><ul id="list" tabindex="-1"></ul></aside></main>
+<section class="facts" aria-label="Technische Daten"><dl>
+<div><dt>Leistung</dt><dd>190 PS</dd></div><div><dt>Drehmoment</dt><dd>400 Nm</dd></div><div><dt>Spitze</dt><dd>220 km/h</dd></div><div><dt>0 auf 100</dt><dd>8,2 s</dd></div><div><dt>Länge</dt><dd>4,53 m</dd></div><div><dt>Tank</dt><dd>58 l</dd></div></dl></section>
+<section class="low"><div class="in"><div><h2>Vom Symptom zum Bauteil</h2><div id="sym"></div></div>
+<div><h2>Meine Merkliste</h2><div id="buyw"></div><button id="copy">Liste kopieren</button> <span id="cok" role="status"></span></div></div>
+<p id="note">Private Bastelseite, kein Angebot von Volkswagen. VW und Touran sind Marken der Volkswagen AG. Alle Bilder hat eine KI nach Fotos eines echten Autos erzeugt oder bearbeitet: Außen sind sie nah am Original, die Technik in den Ansichten Geöffnet, Zerlegt und Fahrwerk ist erfunden und nur ungefähr richtig. Keine Werkszeichnung und keine Reparaturanleitung. Fahrleistungen und Maße stammen aus Datenbanken zum Touran 2.0 TDI mit 190 PS. Wartungsintervalle bitte im Serviceplan nachlesen. Die Merkliste bleibt nur in deinem Browser gespeichert.</p></section>
+<script src="teile.js"></script><script src="foto.js"></script>
+</body></html>
