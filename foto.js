@@ -8,6 +8,7 @@ abgas:['zerlegt',1300,1092,1300],tank:['zerlegt',1510,1035,1000],wellen:['zerleg
 lenkung:['zerlegt',1030,1110,1000],achsev:['zerlegt',1150,1060,1000],achseh:['zerlegt',1800,1070,1000],rohbau:['zerlegt',1560,730,1700]};
 const V=[['Vorne','ganz'],['Heck','heck'],['Motorraum','motor'],['Cockpit','cockpit'],['Geöffnet','offen'],['Zerlegt','zerlegt'],['Sitze','zerlegt',1580,420,900],['Fahrwerk','zerlegt',1400,1090,1500]];
 const ORD=TEILE.map(t=>t.id),pic=$('pic'),dots=$('dots'),stage=$('stage');
+const HD=['ganz','heck','motor','cockpit'],hd=$('hd');let hdT=0;
 let cur='haube',img='ganz',vw=0,view={x:W/2,y:H/2,w:W};
 const G={body:'Karosserie',innen:'Innenraum',motor:'Motor und Antrieb',fahrwerk:'Fahrwerk und Unterboden'};
 let mk=[];try{mk=JSON.parse(localStorage.getItem('touran-merk')||'[]').filter(i=>T[i])}catch(_){}
@@ -22,8 +23,18 @@ function draw(now){
   pic.classList.toggle('d',!!now);dots.classList.toggle('d',!!now);stage.classList.toggle('z',view.w<W-1);
   pic.style.transform=`translate(${-x0*q}px,${-y0*q}px) scale(${k})`;
   for(const b of dots.children){const p=P[b.dataset.id],x=(p[1]-x0)*q,y=(p[2]-y0)*q,on=b.dataset.id===cur&&vw<0;b.hidden=p[0]!==img||(p[4]&&!on)||x<0||y<0||x>s||y>s*H/W;b.style.display=b.hidden?'none':'';b.style.transform=`translate(${x}px,${y}px)`;b.className=(on?'on':'')+(x>s*.7?' r':x<s*.3?' l':'')+(y<50?' u':'')}
-  for(const i of pic.children)i.classList.toggle('on',i.id==='i-'+img);
+  for(const i of pic.querySelectorAll(':scope>img'))i.classList.toggle('on',i.id==='i-'+img);
+  clearTimeout(hdT);hdT=setTimeout(scharf,now?160:60);
   document.querySelectorAll('#views button').forEach((b,i)=>b.setAttribute('aria-pressed',i===vw));$('zin').disabled=view.w<=500;$('zout').disabled=view.w>=W}
+/* Scharfer Zoom: Bild liegt zusaetzlich als 6x4 Kacheln (6720x3780) in hd/, geladen wird nur der sichtbare Ausschnitt */
+function scharf(){
+  if(hd.dataset.b!==img){hd.textContent='';hd.dataset.b=img}
+  if(!HD.includes(img)||stage.clientWidth*W/view.w*Math.min(devicePixelRatio||1,3)<2900)return;
+  const hh=view.w*H/W,x0=(view.x-view.w/2)/W*6,x1=(view.x+view.w/2)/W*6,y0=(view.y-hh/2)/H*4,y1=(view.y+hh/2)/H*4;
+  for(let x=Math.max(0,Math.floor(x0));x<Math.min(6,x1);x++)for(let y=Math.max(0,Math.floor(y0));y<Math.min(4,y1);y++){
+    const n=img+'-'+x+'-'+y;if(hd.querySelector(`[data-n="${n}"]`))continue;
+    const k=new Image();k.dataset.n=n;k.alt='';k.style.cssText=`left:${x/6*100}%;top:${y/4*100}%;width:${(x<5?1126:1120)/67.2}%;height:${(y<3?951:945)/37.8}%`;
+    k.onload=()=>k.classList.add('on');k.onerror=()=>k.remove();k.src='hd/'+n+'.jpg';hd.append(k)}}
 function text(){const t=T[cur],i=ORD.indexOf(cur);
   $('det').innerHTML=`<p class="mut">Bauteil ${i+1} von ${ORD.length}</p><h2>${t.n}</h2><p class="spec">${t.s}</p><p>${t.w}</p><h3>Defekt erkennen</h3><p>${t.e}</p><h3>Darauf achten</h3><p>${t.a}</p>${P[cur][4]?'<p class="mut" style="margin-top:12px">Im Bild verdeckt. Der Punkt zeigt, wo es ungefähr sitzt.</p>':''}`;
   document.querySelectorAll('#list .t').forEach(l=>{const on=l.dataset.id===cur;l.classList.toggle('on',on);if(on){const L=$('list');if(L.scrollHeight>L.clientHeight+4)L.scrollTop=l.offsetTop-L.offsetTop-L.clientHeight/2}});
@@ -46,4 +57,4 @@ stage.onpointerup=stage.onpointercancel=()=>d=null;
 new ResizeObserver(()=>draw(1)).observe(stage);merk();text();draw(1);
 
 // Bilder nacheinander vorbereiten, damit der erste Wechsel nicht hakt
-(async()=>{for(const i of pic.querySelectorAll('img'))try{await i.decode()}catch(e){}})();
+(async()=>{for(const i of pic.querySelectorAll(':scope>img'))try{await i.decode()}catch(e){}})();

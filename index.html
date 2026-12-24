@@ -25,6 +25,7 @@ header{padding:20px 24px 0}h1{font-size:clamp(32px,4vw,46px)}header p{font-weigh
 #stage.z{cursor:grab;touch-action:none}#stage.z:active{cursor:grabbing}
 #pic{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}#pic.d{transition:none}
 #pic img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:opacity;transition:opacity .6s;pointer-events:none}#pic img.on{opacity:1}@media(prefers-reduced-motion:reduce){#pic,#pic img,#dots button{transition:none!important}}
+#hd{position:absolute;inset:0;pointer-events:none}#hd img{inset:auto;will-change:auto;transition:opacity .25s}
 #dots button{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px;min-height:0;padding:0;border:0;display:grid;place-items:center;transition:transform .7s cubic-bezier(.3,.7,.2,1)}#dots.d button{transition:none}
 #dots button::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #17191c}
 #dots button.on{z-index:2}#dots button.on::before{width:18px;height:18px;background:#1240c4;border-color:#fff}
@@ -52,7 +53,7 @@ header{padding:20px 24px 0}h1{font-size:clamp(32px,4vw,46px)}header p{font-weigh
 <main class="app">
 <section class="left" aria-label="Bilder">
 <header><h1>Mein Touran</h1><p>R-Line, 2.0 TDI mit 190 PS, DSG, 7 Sitze, Baujahr 2019</p></header>
-<div class="mid"><div id="stage"><div id="pic"><img id="i-ganz" class="on" src="ganz.jpg" alt="Dunkelgrauer VW Touran R-Line, geschlossen, von schräg vorn"><img id="i-heck" src="heck.jpg" alt=""><img id="i-motor" src="motor.jpg" alt=""><img id="i-cockpit" src="cockpit.jpg" alt=""><img id="i-offen" src="offen.jpg" alt=""><img id="i-zerlegt" src="zerlegt.jpg" alt=""></div><div id="dots"></div></div></div>
+<div class="mid"><div id="stage"><div id="pic"><img id="i-ganz" class="on" src="ganz.jpg" alt="Dunkelgrauer VW Touran R-Line, geschlossen, von schräg vorn"><img id="i-heck" src="heck.jpg" alt=""><img id="i-motor" src="motor.jpg" alt=""><img id="i-cockpit" src="cockpit.jpg" alt=""><img id="i-offen" src="offen.jpg" alt=""><img id="i-zerlegt" src="zerlegt.jpg" alt=""><div id="hd"></div></div><div id="dots"></div></div></div>
 <div class="ctl"><div class="row" id="views"></div>
 <div class="nav"><button id="prev">Vorheriger Schritt</button><button id="next">Nächster Schritt</button></div>
 <div class="row"><div class="zoom"><button id="zin" aria-label="Vergrößern">+</button><button id="zout" aria-label="Verkleinern">−</button></div></div></div>
