@@ -4,7 +4,7 @@ const P={haube:['offen',740,235,1700],stossv:['zerlegt',560,1110,1300],grill:['z
 tuerv:['offen',1800,850,1500],tuerh:['offen',2220,760,1500],klappe:['heck',1288,790,1900],rueck:['heck',1901,690,1100],stossh:['heck',1288,1185,1700],scheibe:['zerlegt',1090,370,1100],dach:['zerlegt',1500,145,1300],
 raeder:['ganz',1185,1130,1100],bremsev:['zerlegt',1190,1200,700],bremseh:['zerlegt',1880,1045,700],sitz1:['zerlegt',1490,440,900],sitz2:['zerlegt',1650,410,900],sitz3:['zerlegt',1755,355,900],
 lenkrad:['cockpit',628,805,1500],cockpit:['cockpit',1457,725,1900],batterie:['motor',1876,459,1200],luft:['motor',1868,741,1300],kuehler:['zerlegt',645,930,900],ansaug:['motor',1626,435,1200],turbo:['zerlegt',810,860,700,1],abgasr:['zerlegt',850,880,700,1],
-abgas:['zerlegt',1300,1092,1300],tank:['zerlegt',1510,1035,1000],wellen:['zerlegt',865,1078,800],dsg:['zerlegt',905,905,700],riemen:['zerlegt',752,855,700,1],kopf:['zerlegt',845,810,700,1],block:['zerlegt',835,875,700,1],kurbel:['zerlegt',835,890,700,1],
+abgas:['zerlegt',1300,1092,1300],tank:['zerlegt',1510,1035,1000],wellen:['zerlegt',865,1078,800],dsg:['zerlegt',942,887,700],riemen:['zerlegt',752,855,700,1],kopf:['zerlegt',845,810,700,1],block:['zerlegt',835,875,700,1],kurbel:['zerlegt',835,890,700,1],
 lenkung:['zerlegt',1030,1110,1000],achsev:['zerlegt',1150,1060,1000],achseh:['zerlegt',1800,1070,1000],rohbau:['zerlegt',1560,730,1700]};
 const V=[['Vorne','ganz'],['Heck','heck'],['Motorraum','motor'],['Cockpit','cockpit'],['Geöffnet','offen'],['Zerlegt','zerlegt'],['Sitze','zerlegt',1580,420,900],['Fahrwerk','zerlegt',1400,1090,1500]];
 const ORD=TEILE.map(t=>t.id),pic=$('pic'),dots=$('dots'),stage=$('stage');
