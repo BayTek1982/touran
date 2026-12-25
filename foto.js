@@ -20,6 +20,7 @@ function merk(){try{localStorage.setItem('touran-merk',JSON.stringify(mk))}catch
 function draw(now){
   view.w=Math.min(W,Math.max(500,view.w));const hh=view.w*H/W;view.x=Math.min(W-view.w/2,Math.max(view.w/2,view.x));view.y=Math.min(H-hh/2,Math.max(hh/2,view.y));
   const s=stage.clientWidth,k=W/view.w,q=s/view.w,x0=view.x-view.w/2,y0=view.y-hh/2;
+  hd.style.transform=`scale(${s/6720})`; // Kacheln liegen in echten Bildpunkten, sonst rundet der Browser und es entstehen Kanten
   pic.classList.toggle('d',!!now);dots.classList.toggle('d',!!now);stage.classList.toggle('z',view.w<W-1);
   pic.style.transform=`translate(${-x0*q}px,${-y0*q}px) scale(${k})`;
   for(const b of dots.children){const p=P[b.dataset.id],x=(p[1]-x0)*q,y=(p[2]-y0)*q,on=b.dataset.id===cur&&vw<0;b.hidden=p[0]!==img||(p[4]&&!on)||x<0||y<0||x>s||y>s*H/W;b.style.display=b.hidden?'none':'';b.style.transform=`translate(${x}px,${y}px)`;b.className=(on?'on':'')+(x>s*.7?' r':x<s*.3?' l':'')+(y<50?' u':'')}
@@ -33,7 +34,7 @@ function scharf(){
   const hh=view.w*H/W,x0=(view.x-view.w/2)/W*6,x1=(view.x+view.w/2)/W*6,y0=(view.y-hh/2)/H*4,y1=(view.y+hh/2)/H*4;
   for(let x=Math.max(0,Math.floor(x0));x<Math.min(6,x1);x++)for(let y=Math.max(0,Math.floor(y0));y<Math.min(4,y1);y++){
     const n=img+'-'+x+'-'+y;if(hd.querySelector(`[data-n="${n}"]`))continue;
-    const k=new Image();k.dataset.n=n;k.alt='';k.style.cssText=`left:${x/6*100}%;top:${y/4*100}%;width:${(x<5?1126:1120)/67.2}%;height:${(y<3?951:945)/37.8}%`;
+    const k=new Image();k.dataset.n=n;k.alt='';k.style.cssText=`left:${x*1120}px;top:${y*945}px;width:${x<5?1126:1120}px;height:${y<3?951:945}px`;
     k.onload=()=>k.classList.add('on');k.onerror=()=>k.remove();k.src='hd/'+n+'.jpg';hd.append(k)}}
 function text(){const t=T[cur],i=ORD.indexOf(cur);
   $('det').innerHTML=`<p class="mut">Bauteil ${i+1} von ${ORD.length}</p><h2>${t.n}</h2><p class="spec">${t.s}</p><p>${t.w}</p><h3>Defekt erkennen</h3><p>${t.e}</p><h3>Darauf achten</h3><p>${t.a}</p>${P[cur][4]?'<p class="mut" style="margin-top:12px">Im Bild verdeckt. Der Punkt zeigt, wo es ungefähr sitzt.</p>':''}`;
